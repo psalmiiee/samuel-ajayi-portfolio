@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Samuel Ajayi — Portfolio</title>
+  <meta name="description"
+    content="Samuel Ajayi — Software Developer. Portfolio showcasing projects, skills and contact." />
+  <link rel="stylesheet" href="style.css">
+  <!-- Google font (optional) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+
+</head>
+
+<body>
+  <div class="container" id="app">
+    <header role="banner" class="card" aria-label="Top navigation">
+      <a class="brand" href="#home" aria-label="Go to home">
+        <div class="logo" aria-hidden="true">SA</div>
+        <div>
+          <div style="font-weight:800">Samuel Ajayi</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Software Developer & Problem Solver</div>
+        </div>
+      </a>
+
+      <nav role="navigation" aria-label="Main navigation">
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#skills">Skills</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+
+      <div class="controls">
+        <button id="themeToggle" class="chip" title="Toggle light/dark">Toggle theme</button>
+        <a class="btn" href="#contact">Hire me</a>
+      </div>
+    </header>
+
+    <main>
+      <section aria-labelledby="about-me">
+        <!-- HERO + ABOUT -->
+        <article class="card hero">
+          <div class="avatar" aria-hidden="true">SA</div>
+          <div>
+            <h1 id="about-me">Hi — I'm Samuel</h1>
+            <p class="muted">I build web apps and experiences. I love clean UI, fast apps, and solving tricky UX
+              problems using thoughtful engineering.</p>
+
+            <div style="display:flex;gap:8px;margin-top:12px;align-items:center">
+              <a class="btn" href="#projects" title="See my work">View projects</a>
+              <a class="btn ghost" href="#" id="downloadResume" title="Download resume">Download resume</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card about" aria-labelledby="about-heading">
+          <h2 id="about-heading" style="margin:0 0 8px 0">About me</h2>
+          <p class="muted">I’m a full-stack developer focused on building reliable, accessible and performant web
+            applications. I enjoy working on product-driven teams and shipping clean, maintainable code.</p>
+
+          <div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap">
+            <div class="chip">Open to work</div>
+            <div class="chip">Location: Lagos, Nigeria</div>
+            <div class="chip">Email: samuel@example.com</div>
+          </div>
+        </article>
+
+        <article id="projects" class="card" aria-labelledby="projects-heading" style="margin-top:16px">
+          <h2 id="projects-heading" style="margin:0 0 12px 0">Projects</h2>
+          <div class="projects-grid" id="projectsGrid" aria-live="polite">
+            <!-- Projects injected by JS -->
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="open-source-heading" style="margin-top:16px">
+          <h3 id="open-source-heading">Open-source & writings</h3>
+          <p class="muted" style="margin-top:8px">I write about web performance and developer tools. I contribute to
+            open-source libs — find links on my GitHub.</p>
+        </article>
+      </section>
+
+      <!-- RIGHT COLUMN -->
+      <aside class="side">
+        <div class="card" id="skills" aria-labelledby="skills-heading">
+          <h3 id="skills-heading" style="margin:0 0 10px 0">Skills</h3>
+          <div class="skills-grid" id="skillsGrid" aria-hidden="false">
+            <!-- injected -->
+          </div>
+          <div style="margin-top:12px">
+            <div class="muted">Tools</div>
+            <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+              <div class="skill-badge">Git</div>
+              <div class="skill-badge">Docker</div>
+              <div class="skill-badge">Figma</div>
+              <div class="skill-badge">VS Code</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px 0">Contact</h3>
+          <form id="contactForm" class="contact-form" aria-labelledby="contact-form-heading">
+            <input class="input" id="name" placeholder="Your name" required />
+            <input class="input" id="email" type="email" placeholder="you@example.com" required />
+            <textarea id="message" placeholder="How can I help?" required></textarea>
+            <div style="display:flex;gap:8px">
+              <button type="submit" class="btn">Send message</button>
+              <a class="btn ghost" href="mailto:samuel@example.com">Email me</a>
+            </div>
+            <div id="contactStatus" class="muted" aria-live="polite" style="margin-top:8px"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h4 style="margin:0 0 8px 0">Availability</h4>
+          <p class="muted" style="margin:0 0 8px 0">Freelance & full-time opportunities.</p>
+          <div style="display:flex;gap:8px">
+            <a class="btn ghost" href="#" title="LinkedIn">LinkedIn</a>
+            <a class="btn ghost" href="#" title="GitHub">GitHub</a>
+          </div>
+        </div>
+
+        <footer class="muted">© <span id="year"></span> Samuel Ajayi — Built with ❤</footer>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    /* -------------------------
+       Basic interactive behavior
+       ------------------------- */
+
+    // Theme toggle + remember preference
+    const root = document.documentElement;
+    const stored = localStorage.getItem('theme');
+    if (stored) document.documentElement.setAttribute('data-theme', stored);
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Projects data (edit this array)
+    const projects = [
+      {
+        title: "Business Website Discovery and Assessment System",
+        desc: "Personal software project: A web application that discovers businesses using LocationIQ, identifies businesses without functional websites, and assesses discovered websites for SSL certificates, mobile responsiveness, and performance issues.",
+        tags: ["Python", "FastAPI", "SQLite", "LocationIQ", "HTML", "CSS", "JavaScript"],
+        url: "#"
+      },
+      {
+        title: "Weather Prediction System",
+        desc: "Final-year research project using Particle Swarm Optimization (PSO) for feature selection and Backpropagation Neural Networks (BPNN) for weather prediction.",
+        tags: ["Python", "NumPy", "Pandas", "Machine Learning", "Neural Networks"],
+        url: "#"
+      }
+    ];
+
+    // Render projects
+    const projectsGrid = document.getElementById('projectsGrid');
+    projects.forEach((p, i) => {
+      const el = document.createElement('article');
+      el.className = 'project fade-up';
+      const tagsHtml = p.tags.map(t => `<span class="tag">${t}</span>`).join('');
+      el.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:start">
+          <h3>${p.title}</h3>
+          <a class="muted" href="${p.url}" aria-label="Open ${p.title}" title="Open project">→</a>
+        </div>
+        <p class="muted">${p.desc}</p>
+        <div class="tags">${tagsHtml}</div>
+      `;
+      projectsGrid.appendChild(el);
+      // stagger reveal
+      setTimeout(() => el.classList.add('show'), 50 + i * 80);
+    });
+
+    // Skills (edit to taste)
+    const skills = ["JavaScript", "TypeScript", "React", "Node.js", "Express", "SQL", "HTML", "CSS"];
+    const skillsGrid = document.getElementById('skillsGrid');
+    skills.forEach(s => {
+      const b = document.createElement('div');
+      b.className = 'skill-badge';
+      b.textContent = s;
+      skillsGrid.appendChild(b);
+    });
+
+    // Contact form validation (placeholder)
+    // const form = document.getElementById('contactForm');
+    // const status = document.getElementById('contactStatus');
+    // form.addEventListener('submit', (e)=>{
+    //   e.preventDefault();
+    //   const name = document.getElementById('name').value.trim();
+    //   const email = document.getElementById('email').value.trim();
+    //   const message = document.getElementById('message').value.trim();
+    //   if (!name || !email || !message) {
+    //     status.textContent = 'Please complete all fields.';
+    //     return;
+    //   }
+    //   // Add form submission logic here
+    // });
+
+
+
+    // Resume download
+    document.getElementById('downloadResume').addEventListener('click', (e) => {
+      e.preventDefault();
+      const resumeUrl = 'Samuel_Ajayi_CV.pdf';
+      const a = document.createElement('a');
+      a.href = resumeUrl;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+
+    // Accessibility: smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (ev) => {
+        const href = a.getAttribute('href');
+        if (href.length > 1) {
+          ev.preventDefault();
+          const target = document.querySelector(href);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    /* Optional: How to integrate EmailJS or server
+       - For production contact forms, use a server endpoint or email service:
+         * EmailJS: https://www.emailjs.com/ (client-only)
+         * Netlify Functions / Vercel serverless / Firebase Functions
+       - Do not expose private API keys on the client.
+    */
+  </script>
+</body>
+
+</html>
